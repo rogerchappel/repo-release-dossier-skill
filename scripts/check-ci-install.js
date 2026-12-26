@@ -7,8 +7,8 @@ if (!workflow.includes("- run: npm ci")) {
 if (/\bnpm install\b/.test(workflow)) {
   throw new Error("CI must not use an unfrozen npm install.");
 }
-if (!/node-version:\s*\[22, 24\]/.test(workflow)) {
-  throw new Error("CI must test the supported Node.js 22 minimum and Node.js 24 LTS.");
+if (!/node-version:\s*\[22, 24, 26\]/.test(workflow)) {
+  throw new Error("CI must test the supported Node.js 22 minimum and Node.js 24 and 26 LTS releases.");
 }
 if (!/node-version:\s*\$\{\{\s*matrix\.node-version\s*\}\}/.test(workflow)) {
   throw new Error("CI setup-node must use every configured matrix entry.");
