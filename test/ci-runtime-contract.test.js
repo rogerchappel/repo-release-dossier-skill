@@ -19,7 +19,7 @@ test("CI covers the supported Node.js minimum and current LTS", async (t) => {
 
   assert.equal(packageJson.engines.node, ">=22");
   assert.equal(lockfile.packages[""].engines.node, ">=22");
-  assert.match(workflow, /node-version:\s*\[22, 24\]/);
+  assert.match(workflow, /node-version:\s*\[22, 24, 26\]/);
   assert.match(workflow, /node-version:\s*\$\{\{\s*matrix\.node-version\s*\}\}/);
   assert.doesNotMatch(workflow, /node-version:\s*(?:20|\[20\])/);
 });
